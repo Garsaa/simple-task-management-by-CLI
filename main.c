@@ -24,20 +24,7 @@ void clearInputBuffer() {
     }
 }
 
-// Retorna a prioridade como texto na hora de listar as tarefas.
-char *priorityText(int priority) {
-    if (priority == 1) {
-        return "baixa";
-    }
-
-    if (priority == 2) {
-        return "media";
-    }
-
-    return "alta";
-}
-
-// Imprime o menu principal do TODO CLI.
+// Imprime o menu principal
 void printMenu() {
     printf("\n");
     printf("=====================================\n");
@@ -52,7 +39,7 @@ void printMenu() {
     printf("Escolha uma opcao: ");
 }
 
-// Calcula o proximo id usando o maior id ja existente na lista.
+// Calcula o proximo id usando o maior id ja existente na lista
 int getNextId(Task tasks[], int taskCount) {
     int highestId = 0;
     int i;
@@ -66,7 +53,7 @@ int getNextId(Task tasks[], int taskCount) {
     return highestId + 1;
 }
 
-// Adiciona uma nova tarefa usando realloc para aumentar o vetor dinamico.
+// Adiciona uma nova tarefa usando realloc para aumentar o vetor dinâmico
 Task *addTask(Task tasks[], int *taskCount) {
     Task newTask;
     Task *temporary;
@@ -108,7 +95,7 @@ Task *addTask(Task tasks[], int *taskCount) {
     return tasks;
 }
 
-// Lista todas as tarefas cadastradas no vetor dinamico.
+// Lista todas as tarefas cadastradas no vetor dinâmico
 void listTasks(Task tasks[], int taskCount) {
     int i;
 
@@ -123,13 +110,13 @@ void listTasks(Task tasks[], int taskCount) {
         printf("ID: %d\n", tasks[i].id);
         printf("Titulo: %s\n", tasks[i].title);
         printf("Categoria: %s\n", tasks[i].category);
-        printf("Prioridade: %s\n", priorityText(tasks[i].priority));
+        printf("Prioridade: %s\n", tasks[i].priority == 1 ? "baixa" : tasks[i].priority == 2 ? "media" : "alta");
         printf("Status: %s\n", tasks[i].status == 1 ? "concluida" : "pendente");
         printf("---------------------------------\n");
     }
 }
 
-// Marca uma tarefa como concluida procurando pelo id informado.
+// Marca uma tarefa como finalizada procurando pelo id informado
 void completeTask(Task tasks[], int taskCount) {
     int id;
     int i;
@@ -149,7 +136,7 @@ void completeTask(Task tasks[], int taskCount) {
     printf("Tarefa com ID %d nao encontrada.\n", id);
 }
 
-// Remove uma tarefa do vetor e usa realloc para diminuir a memoria usada.
+// Remove uma tarefa do vetor e usa realloc para diminuir a memória usada
 Task *removeTask(Task tasks[], int *taskCount) {
     int id;
     int position = -1;
@@ -195,7 +182,7 @@ Task *removeTask(Task tasks[], int *taskCount) {
     return tasks;
 }
 
-// Salva todas as tarefas no arquivo texto tarefas.txt.
+// Salva todas as tarefas no arquivo texto tarefas.txt
 void saveTasks(Task tasks[], int taskCount) {
     FILE *file;
     int i;
@@ -223,7 +210,7 @@ void saveTasks(Task tasks[], int taskCount) {
     printf("Tarefas salvas em %s com sucesso!\n", TASKS_FILE);
 }
 
-// Carrega as tarefas do arquivo texto tarefas.txt para o vetor dinamico.
+// Carrega as tarefas do arquivo texto tarefas.txt para o vetor dinâmico
 Task *loadTasks(Task tasks[], int *taskCount) {
     FILE *file;
     char line[256];
@@ -271,7 +258,7 @@ Task *loadTasks(Task tasks[], int *taskCount) {
     return tasks;
 }
 
-// Funcao principal: controla o menu e chama as outras funcoes.
+// Função principal: controla o menu e chama as outras funções
 int main() {
     Task *tasks = NULL;
     int taskCount = 0, option = 0;
